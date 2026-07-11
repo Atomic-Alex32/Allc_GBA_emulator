@@ -1,4 +1,6 @@
-# Nintendo DS emulator.
+# Nintendo DS emulator
+
+(WIP) A nintendo DS emulator that reads .nds ROM game images to play DS games
 
 Just what it says above. This is intended to be a nintendo emulator for the Nintendo DS.
 Here are some links that may be of use:
