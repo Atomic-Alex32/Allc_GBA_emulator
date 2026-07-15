@@ -1,7 +1,9 @@
-CFLAGS=-std=c++11 -g 
+CFLAGS=-std=c99 -g -Werror
 LIBS=-lraylib -lm -lX11
 
-all: main.cpp gba_logo_render.c
-	g++ -o rom_reader $^ $(CFLAGS) $(LIBS)
+BIN=arm_parser
 
-clean: rm -f rom_reader
+all: main.c arm7.c 
+	gcc -o $(BIN) $^ $(CFLAGS) $(LIBS)
+
+clean: rm -f $(BIN)
