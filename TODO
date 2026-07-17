@@ -1,0 +1,90 @@
+
+- Implement basic main function, that reads the rom file, some cartridge loading functions, and make a way to access a tabble of instructions instead of having that ugly else-if junk (if you ask, "How should I implement the table?", remember that the purpose of creating a table is specifically to get rid of all of the else-if statements.).
+- Implement a better memory abstraction. Maybe get some ideas from that youtube channel that was implementing the Game Boy emulator.
+    * Figure out how to implement memory mapped i/o. Should all memory be stored inside a single array, or should there be different arrays for each device?
+- fix the arm7.c file from all of the stuff changed with the ARMInstruction struct
+- Test the cpu emulator using perhaps imgui stuff
+
+
+
+
+# Instructions to implement:
+
+## Branch instructions:
+  B
+  BL
+  BX
+
+## Data Processing instructions:
+  AND
+  EOR
+  SUB
+  RSB
+  ADD
+  ADC
+  SBC
+  RSC
+  TST
+  TEQ
+  CMP
+  CMN
+  ORR
+  MOV
+  BIC
+  MVN
+
+## Multiply instructions:
+  MLA
+  MUL
+  SMLAL
+  SMULL
+  UMLAL
+  UMULL
+
+## Status Register Access instructions:
+  MRS
+  MSR
+
+## Load and Store Single instructions:
+  LDR
+  LDRB
+  LDRBT
+  LDRH
+  LDRSB
+  LDRSH
+  LDRT
+  STR
+  STRB
+  STRBT
+  STRH
+  STRT
+
+// These instructions can load or store all of the registers (or select Registers) in one instruction
+## Load and Store Multiple instructions: 
+  LDM
+  STM
+
+## Semaphore instructions: // atomic load and store operations
+  SWP
+  SWPB
+
+// 
+## Exception-generating instructions:
+  SWI
+
+// THESE ARE UNDEFINED ON THE GBA
+// 1. initiating coprocessor data processing instructions
+// 2. transfering to and from coprocessor registers
+// 3. generate addresses for coprocessor load and store instr
+## Coprocessor instructions:
+  CDP
+  LDC
+  MCR
+  MRC
+  STC
+
+
+
+
+
+

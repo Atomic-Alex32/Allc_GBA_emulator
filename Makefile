@@ -1,9 +1,12 @@
-CFLAGS=-std=c99 -g -Werror
+CFLAGS=-std=c99 -g -Werror 
 LIBS=-lraylib -lm -lX11
+
+INCLUDE= -Iinclude/
+SRC_FILES := $(wildcard src/*.c)
 
 BIN=arm_parser
 
-all: main.c arm7.c 
-	gcc -o $(BIN) $^ $(CFLAGS) $(LIBS)
+all: $(SRC_FILES)
+	gcc -o $(BIN) $^ $(CFLAGS) $(INCLUDE) $(LIBS) 
 
 clean: rm -f $(BIN)
