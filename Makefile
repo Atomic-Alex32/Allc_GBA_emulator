@@ -7,6 +7,6 @@ SRC_FILES := $(wildcard src/*.c)
 BIN=arm_parser
 
 all: $(SRC_FILES)
-	gcc -o $(BIN) $^ $(CFLAGS) $(INCLUDE) $(LIBS) 
+	gcc -o $(BIN) main.c $^ $(CFLAGS) $(INCLUDE) $(LIBS) 
 
 clean: rm -f $(BIN)

@@ -1,19 +1,26 @@
 
+#include <fcntl.h>
 #include <raylib.h>
 #include <stdint.h>
 #include <unistd.h>
-#include <fcntl.h>
 
-const char* rom_filepath = "./Roms/Pokemon - Platinum Version (USA) (Rev 1).nds";
+#include <arm7.h>
+#include <arm_memory.h>
 
-int main(int argc, char *argv[])
-{
-  
+
+struct GBA {
+    Cpu cpu;
+    ARMMemory mem;
+
+};
+
+int main(int argc, char *argv[]) {
+
   InitWindow(700, 700, "test");
 
   while (!WindowShouldClose()) {
     BeginDrawing();
-      ClearBackground(WHITE);
+    ClearBackground(WHITE);
     EndDrawing();
   }
 

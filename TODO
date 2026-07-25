@@ -16,13 +16,13 @@
   BX
 
 ## Data Processing instructions:
-  AND
-  EOR
-  SUB
-  RSB
-  ADD
-  ADC
-  SBC
+  AND // done
+  EOR // done
+  SUB // done
+  RSB // done
+  ADD // done
+  ADC // done
+  SBC // done
   RSC
   TST
   TEQ
