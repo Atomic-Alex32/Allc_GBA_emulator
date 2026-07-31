@@ -1,6 +1,7 @@
 
 #include <stdint.h>
 #include <string.h>
+#include <stdio.h>
 
 #include <arm7.h>
 #include <isa.h>
@@ -91,40 +92,44 @@ uint32_t getSPSR(Cpu *cpu) {
 
 
 void increment_pc(Cpu *cpu) { 
-    if (cpu->executionMode == THUMB_MODE) cpu->r[ARM_PC] += ARM_INSTRUCTION_SIZE; 
-    else if (cpu->executionMode == ARM_MODE) cpu->r[ARM_PC] += THUMB_INSTRUCTION_SIZE; 
+    if (cpu->executionMode == THUMB_MODE) cpu->r[ARM_PC] += THUMB_INSTRUCTION_SIZE; 
+    else if (cpu->executionMode == ARM_MODE) cpu->r[ARM_PC] += ARM_INSTRUCTION_SIZE; 
     // failed.
     return;
 }
 
 
-uint32_t fetch32_next_instruction(Cpu *cpu, uint8_t *memory) {
-    uint32_t pc = readRegister(cpu, ARM_PC);
-    return (uint32_t)memory[pc] | 
-           ((uint32_t)memory[pc + 1] << 8) |
-           ((uint32_t)memory[pc + 2] << 16) |
-           ((uint32_t)memory[pc + 3] << 24);
+void print_binary(uint32_t num) {
+    // Determine the number of bits in an unsigned int (typically 32)
+    int bits = sizeof(num) * 8; 
+    
+    // Start from the Most Significant Bit (MSB) and move to the Least (LSB)
+    for (int i = bits - 1; i >= 0; i--) {
+        // Shift the bit to the 1st position and mask it
+        int bit = (num >> i) & 1;
+        printf("%d", bit);
+        
+        // Optional: Add spaces every 4 bits for easier reading
+        if (i % 4 == 0) {
+            printf(" ");
+        }
+    }
+    printf("\n");
 }
-
-
-uint16_t fetch16_next_instruction(Cpu *cpu, uint8_t *memory) {
-    uint32_t pc = readRegister(cpu, ARM_PC);
-
-    return (uint16_t)memory[pc] | 
-           ((uint16_t)memory[pc + 1] << 8);
-}
-
 
 
 
 // returns the number of cycles the cpu went through during fetch/decode/execution
 int cpu_step(Cpu *cpu) {
+
+
     if (cpu->executionMode == THUMB_MODE) {
 // thumb mode fetch/decode/execution
     } else { // ARM 
-        uint32_t instruction = readRegister(cpu, ARM_PC);
-        _instructionFunc instructionFunction = instructionTable[INSTRUCTION_TABLE_KEY(instruction)];
+        uint32_t instruction = cpu->memory.fetch32_instruction(&cpu->memory, cpu);
+        _instructionFunc instructionFunction = instructionTable[get_instruction_table_key(instruction)];
         instructionFunction(cpu, instruction);
+        printf("executed instruction\n");
     }
     return 0; // must return the number of cycles executed by the cpu in this step!
 }
@@ -136,6 +141,21 @@ int cpu_step(Cpu *cpu) {
 
 
 
+// uint32_t fetch32_next_instruction(Cpu *cpu) {
+//     uint32_t pc = readRegister(cpu, ARM_PC);
+//     return (uint32_t)memory[pc] | 
+//            ((uint32_t)memory[pc + 1] << 8) |
+//            ((uint32_t)memory[pc + 2] << 16) |
+//            ((uint32_t)memory[pc + 3] << 24);
+// }
+//
+//
+// uint16_t fetch16_next_instruction(Cpu *cpu) {
+//     uint32_t pc = readRegister(cpu, ARM_PC);
+//
+//     return (uint16_t)memory[pc] | 
+//            ((uint16_t)memory[pc + 1] << 8);
+// }
 
 
 

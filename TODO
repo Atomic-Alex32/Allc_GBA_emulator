@@ -11,7 +11,7 @@
 # Instructions to implement:
 
 ## Branch instructions:
-  B
+  *B
   BL
   BX
 
@@ -20,16 +20,16 @@
   EOR // done
   SUB // done
   RSB // done
-  ADD // done
+  *ADD // done
   ADC // done
   SBC // done
-  RSC
+  RSC // done
   TST
   TEQ
   CMP
   CMN
   ORR
-  MOV
+  *MOV // done
   BIC
   MVN
 
@@ -46,17 +46,17 @@
   MSR
 
 ## Load and Store Single instructions:
-  LDR
+  *LDR // done
   LDRB
   LDRBT
   LDRH
   LDRSB
   LDRSH
   LDRT
-  STR
+  *STR 
   STRB
   STRBT
-  STRH
+  *STRH
   STRT
 
 // These instructions can load or store all of the registers (or select Registers) in one instruction

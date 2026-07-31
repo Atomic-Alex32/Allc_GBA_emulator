@@ -18,6 +18,8 @@ struct Memory {
     uint32_t (*read32)(Memory* self, uint32_t addr);
     uint16_t (*read16)(Memory* self, uint32_t addr);
     uint8_t (*read8)(Memory* self, uint32_t addr);
+
+    void (*store32)(Memory *memory, const uint32_t value, uint16_t addr);
 };
 
 void init_memory(Memory *memory);

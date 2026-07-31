@@ -8,8 +8,8 @@
 uint16_t _fetch16_instruction(Memory* self, Cpu *cpu) {
     uint32_t pc = readRegister(cpu, ARM_PC);
     uint16_t instruction =
-        self->mem[pc] |
-        self->mem[pc] << 8;
+        ((uint32_t)self->mem[pc]) |
+        ((uint32_t)self->mem[pc]) << 8;
     increment_pc(cpu);
     return instruction;
 }
@@ -17,10 +17,10 @@ uint16_t _fetch16_instruction(Memory* self, Cpu *cpu) {
 uint32_t _fetch32_instruction(Memory* self, Cpu *cpu) {
     uint32_t pc = readRegister(cpu, ARM_PC);
     uint32_t instruction =
-        self->mem[pc] |
-        self->mem[pc] << 8 |
-        self->mem[pc] << 16 |
-        self->mem[pc] << 24;
+        ((uint32_t)self->mem[pc]) |
+        ((uint32_t)self->mem[pc+1]) << 8 |
+        ((uint32_t)self->mem[pc+2]) << 16 |
+        ((uint32_t)self->mem[pc+3]) << 24;
     increment_pc(cpu);
     return instruction;
 }
@@ -28,22 +28,30 @@ uint32_t _fetch32_instruction(Memory* self, Cpu *cpu) {
 
 uint32_t _read32(Memory* self, uint32_t addr) {
     // cycles increment
-    return self->mem[addr] |
-           self->mem[addr] << 8 |
-           self->mem[addr] << 16 |
-           self->mem[addr] << 24;
+    return ((uint32_t)self->mem[addr]) |
+           ((uint32_t)self->mem[addr+1] << 8 )  |
+           ((uint32_t)self->mem[addr+2] << 16)  |
+           ((uint32_t)self->mem[addr+3] << 24) ;
 }
 
 
 uint16_t _read16(Memory* self, uint32_t addr) {
     // cycles increment
-    return self->mem[addr] |
-           self->mem[addr] << 8;
+    return ((uint32_t)self->mem[addr]) |
+           ((uint32_t)self->mem[addr]) << 8;
 }
 
 
 uint8_t _read8(Memory* self, uint32_t addr) {
     return self->mem[addr];
+}
+
+
+void _store32(Memory *memory, const uint32_t value, uint16_t addr) {
+    memory->mem[addr] = (uint8_t)(value);
+    memory->mem[addr+1] = (uint8_t)(value >> 8);
+    memory->mem[addr+2] = (uint8_t)(value >> 16);
+    memory->mem[addr+3] = (uint8_t)(value >> 24);
 }
 
 
@@ -57,13 +65,12 @@ void init_memory(Memory *memory) {
     memory->read32 = _read32;
     memory->read16 = _read16;
     memory->read8 = _read8;
+
+    memory->store32 = _store32;
 }
 
 
 
-void _store32() {
-
-}
 
 void _store16() {
     

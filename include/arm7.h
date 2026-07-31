@@ -96,6 +96,7 @@ typedef struct Cpu {
 
 
 void init_Cpu(Cpu *cpu);
+int cpu_step(Cpu *cpu);
 void increment_pc(Cpu *cpu);
 uint32_t readRegister(Cpu *cpu, uint8_t rd);
 int writeRegister(Cpu *cpu, uint8_t rd, uint32_t value);
