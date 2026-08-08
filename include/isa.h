@@ -142,14 +142,20 @@ enum { // condition code mneumonics
 bool check_conditional(Cpu *cpu, uint8_t cond);
 
 
+#define DEFINE_ARM_INSTRUCTION(NAME, BODY) \
+void _instruction_ ## NAME (Cpu *cpu, uint32_t ins) { \
+    uint16_t current_cycles; \
+    uint8_t cond = ((ins >> 28) & 0xF); \
+    if (!check_conditional(cpu, cond)) \
+        return; \
+    BODY \
+}
+
 
 /////////////////// DATA PROCESSING INSTRUCTIONS DEFINITION /////////////////// 
 
 #define DEFINE_DATA_PROCESSING_INSTRUCTION_I(NAME, BODY) \
-void _instruction_ ## NAME ## _I (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## _I, \
     uint32_t imm = (ins & 0xFF); \
     uint8_t shift_imm = ((ins >> 8) & 0xF); \
     uint32_t operand = _ror_shift(imm, shift_imm * 2); \
@@ -158,26 +164,20 @@ void _instruction_ ## NAME ## _I (Cpu *cpu, uint32_t ins) { \
     else \
         cpu->shifter_carry = (operand >> 31) & 0x1; \
     BODY \
-}
+)
 
 
 #define DEFINE_DATA_PROCESSING_INSTRUCTION_R(NAME, BODY) \
-void _instruction_ ## NAME ## _R (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## _R, \
     uint32_t rm = readRegister(cpu, (ins & 0xF)); \
     uint32_t operand = rm; \
     cpu->shifter_carry = cpu->cpsr.c; \
     BODY \
-}
+)
 
 
 #define DEFINE_DATA_PROCESSING_INSTRUCTION_LSL_I(NAME, BODY) \
-void _instruction_ ## NAME ## _LSL_I (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## _LSL_I, \
     uint32_t rm = readRegister(cpu, (ins & 0xF)); \
     uint8_t shift_imm = ((ins >> 7) & 0x1F); \
     uint32_t operand = rm; \
@@ -188,14 +188,11 @@ void _instruction_ ## NAME ## _LSL_I (Cpu *cpu, uint32_t ins) { \
         cpu->shifter_carry = (rm >> (32 - shift_imm)) & 0x1; \
     } \
     BODY \
-}
+)
 
 
 #define DEFINE_DATA_PROCESSING_INSTRUCTION_LSL_R(NAME, BODY) \
-void _instruction_ ## NAME ## _LSL_R (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## _LSL_R, \
     uint32_t rm = readRegister(cpu, (ins & 0xF)); \
     uint8_t rs = readRegister(cpu, ((ins >> 8) & 0xF)); \
     uint32_t operand = rm; \
@@ -214,14 +211,11 @@ void _instruction_ ## NAME ## _LSL_R (Cpu *cpu, uint32_t ins) { \
         cpu->shifter_carry = 0; \
     } \
     BODY \
-}
+)
 
 
 #define DEFINE_DATA_PROCESSING_INSTRUCTION_LSR_I(NAME, BODY) \
-void _instruction_ ## NAME ## _LSR_I (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## _LSR_I, \
     uint32_t rm = readRegister(cpu, (ins & 0xF)); \
     uint8_t shift_imm = ((ins >> 7) & 0x1F); \
     uint32_t operand = rm; \
@@ -234,14 +228,11 @@ void _instruction_ ## NAME ## _LSR_I (Cpu *cpu, uint32_t ins) { \
         cpu->shifter_carry = (rm >> (shift_imm - 1)) & 0x1; \
     } \
     BODY \
-}
+)
 
 
 #define DEFINE_DATA_PROCESSING_INSTRUCTION_LSR_R(NAME, BODY) \
-void _instruction_ ## NAME ## _LSR_R (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## _LSR_R, \
     uint32_t rm = readRegister(cpu, (ins & 0xF)); \
     uint8_t rs = readRegister(cpu, ((ins >> 8) & 0xF)); \
     uint32_t operand = rm; \
@@ -260,14 +251,11 @@ void _instruction_ ## NAME ## _LSR_R (Cpu *cpu, uint32_t ins) { \
         cpu->shifter_carry = 0; \
     } \
     BODY \
-}
+)
 
 
 #define DEFINE_DATA_PROCESSING_INSTRUCTION_ASR_I(NAME, BODY) \
-void _instruction_ ## NAME ## _ASR_I (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## _ASR_I, \
     uint32_t rm = readRegister(cpu, (ins & 0xF)); \
     uint8_t shift_imm = ((ins >> 7) & 0x1F); \
     uint32_t operand = rm; \
@@ -284,14 +272,11 @@ void _instruction_ ## NAME ## _ASR_I (Cpu *cpu, uint32_t ins) { \
         cpu->shifter_carry = (rm >> (shift_imm - 1)) & 0x1; \
     } \
     BODY \
-}
+)
 
 
 #define DEFINE_DATA_PROCESSING_INSTRUCTION_ASR_R(NAME, BODY) \
-void _instruction_ ## NAME ## _ASR_R (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## _ASR_R, \
     uint32_t rm = readRegister(cpu, (ins & 0xF)); \
     uint8_t rs = readRegister(cpu, ((ins >> 8) & 0xF)); \
     uint32_t operand = rm; \
@@ -311,14 +296,11 @@ void _instruction_ ## NAME ## _ASR_R (Cpu *cpu, uint32_t ins) { \
         }\
     } \
     BODY \
-}
+)
 
 
 #define DEFINE_DATA_PROCESSING_INSTRUCTION_ROR_I(NAME, BODY) \
-void _instruction_ ## NAME ## _ROR_I (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## _ROR_I, \
     uint32_t rm = readRegister(cpu, (ins & 0xF)); \
     uint8_t shift_imm = ((ins >> 7) & 0x1F); \
     uint32_t operand = rm; \
@@ -330,14 +312,11 @@ void _instruction_ ## NAME ## _ROR_I (Cpu *cpu, uint32_t ins) { \
         cpu->shifter_carry = (rm >> (shift_imm - 1)) & 0x1; \
     } \
     BODY \
-}
+)
 
 
 #define DEFINE_DATA_PROCESSING_INSTRUCTION_ROR_R(NAME, BODY) \
-void _instruction_ ## NAME ## _ROR_R (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## _ROR_R, \
     uint32_t rm = readRegister(cpu, (ins & 0xF)); \
     uint8_t rs = readRegister(cpu, ((ins >> 8) & 0xF)); \
     uint32_t operand = rm; \
@@ -350,7 +329,7 @@ void _instruction_ ## NAME ## _ROR_R (Cpu *cpu, uint32_t ins) { \
         cpu->shifter_carry = (rm >> ((rs & 0x1F) - 1)) & 0x1; \
     } \
     BODY \
-}
+)
 
 #define DEFINE_DATA_PROCESSING_INSTRUCTION(NAME, BODY) \
 DEFINE_DATA_PROCESSING_INSTRUCTION_I(NAME, BODY) \
@@ -371,10 +350,7 @@ Store instructions read a value from a general-purpose register and store it to 
 /////////////////// SINGLE LOAD AND STORE INSTRUCTIONS DEFINITION /////////////////// 
 
 #define DEFINE_SINGLE_LOAD_AND_STORE_INSTRUCTION_I(NAME, BODY) \
-void _instruction_ ## NAME ## _I (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## _I, \
     uint32_t index = (ins & 0xFFF); \
 \
     bool u = (ins >> 23) & 0x1; \
@@ -386,13 +362,10 @@ void _instruction_ ## NAME ## _I (Cpu *cpu, uint32_t ins) { \
     else \
         address = rn_val - index; \
     BODY \
-}
+)
 
 #define DEFINE_SINGLE_LOAD_AND_STORE_INSTRUCTION_R(NAME, BODY) \
-void _instruction_ ## NAME ## _R (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## _R, \
     uint32_t rm = readRegister(cpu, (ins & 0xF)); \
     uint8_t shift_imm = ((ins >> 7) & 0x1F); \
 \
@@ -454,29 +427,25 @@ void _instruction_ ## NAME ## _R (Cpu *cpu, uint32_t ins) { \
     else \
         address = rn_val - index; \
     BODY \
-}
+)
 
 #define DEFINE_SINGLE_LOAD_AND_STORE_INSTRUCTION_PREIND_I(NAME, BODY) \
-void _instruction_ ## NAME ## PREIND_I (Cpu *cpu, uint32_t ins) { \
+DEFINE_ARM_INSTRUCTION(NAME ## PREIND_I, \
     uint32_t offset_12 = (ins & 0xFFF); \
-\
-    bool u = (ins >> 23) & 0x1; \
     uint8_t rn = LDSTR_RN_REG(ins); \
     uint32_t rn_val = readRegister(cpu, rn); \
     uint32_t address; \
+    bool u = (ins >> 23) & 0x1; \
     if (u == 1) \
         address = rn_val + offset_12; \
     else \
         address = rn_val - offset_12; \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
     writeRegister(cpu, rn, address); \
     BODY \
-}
+)
 
 #define DEFINE_SINGLE_LOAD_AND_STORE_INSTRUCTION_PREIND_R(NAME, BODY) \
-void _instruction_ ## NAME ## PREIND_R (Cpu *cpu, uint32_t ins) { \
+DEFINE_ARM_INSTRUCTION(NAME ## PREIND_R, \
     uint32_t rm = readRegister(cpu, (ins & 0xF)); \
     uint8_t shift_imm = ((ins >> 7) & 0x1F); \
 \
@@ -537,18 +506,12 @@ void _instruction_ ## NAME ## PREIND_R (Cpu *cpu, uint32_t ins) { \
         address = rn_val + index; \
     else \
         address = rn_val - index; \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
     writeRegister(cpu, rn, address); \
     BODY \
-}
+)
 
 #define DEFINE_SINGLE_LOAD_AND_STORE_INSTRUCTION_POSTIND_I(NAME, BODY) \
-void _instruction_ ## NAME ## POSTIND_I (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## POSTIND_I, \
 \
     uint32_t offset_12 = (ins & 0xFFF); \
     uint8_t rn = LDSTR_RN_REG(ins); \
@@ -563,13 +526,10 @@ void _instruction_ ## NAME ## POSTIND_I (Cpu *cpu, uint32_t ins) { \
     else \
         address = rn_val - offset_12; \
     writeRegister(cpu, rn, address); \
-}
+)
 
 #define DEFINE_SINGLE_LOAD_AND_STORE_INSTRUCTION_POSTIND_R(NAME, BODY) \
-void _instruction_ ## NAME ## POSTIND_R (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME ## POSTIND_R, \
     uint32_t rm = readRegister(cpu, (ins & 0xF)); \
     uint8_t shift_imm = ((ins >> 7) & 0x1F); \
 \
@@ -633,7 +593,7 @@ void _instruction_ ## NAME ## POSTIND_R (Cpu *cpu, uint32_t ins) { \
     else \
         address = rn_val - index; \
     writeRegister(cpu, rn, address); \
-}
+)
 
 #define DEFINE_SINGLE_LOAD_AND_STORE_INSTRUCTION(NAME, BODY) \
 DEFINE_SINGLE_LOAD_AND_STORE_INSTRUCTION_I(NAME, BODY) \
@@ -649,23 +609,21 @@ DEFINE_SINGLE_LOAD_AND_STORE_INSTRUCTION_POSTIND_R(NAME, BODY)
 /////////////////// BRANCH INSTRUCTIONS DEFINITION ///////////////////  {
 
 #define DEFINE_BRANCH_LINK_INSTRUCTION(NAME, BODY) \
-void _instruction_ ## NAME (Cpu *cpu, uint32_t ins) { \
-    uint8_t cond = ((ins >> 28) & 0xF); \
-    if (!check_conditional(cpu, cond)) \
-        return; \
+DEFINE_ARM_INSTRUCTION(NAME, \
     sint32_t signed_imm_24 = ins & 0xFFFFFF; \
     BODY \
-}
+)
 
 
 #define DEFINE_BRANCH_EXCHANGE_INSTRUCTION(NAME, BODY) \
-void _instruction_ ## NAME ## (Cpu *cpu, uint32_t ins) { \
-}
+DEFINE_ARM_INSTRUCTION(NAME, \
+\
+BODY \
+)
 
 /////////////////// BRANCH INSTRUCTIONS DEFINITION ///////////////////  }
 
 
-void uselessfunction(Cpu *cpu, uint32_t ins) {}
 
 
 

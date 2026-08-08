@@ -10,7 +10,7 @@
 
 struct GBA {
     Cpu cpu;
-    ARMMemory mem;
+    Memory mem;
 
 };
 

@@ -1,22 +1,41 @@
-CFLAGS=-std=c23 -g -Werror 
-LIBS=-lraylib -lm -lX11
+CFLAGS=-std=c23 -MMD -g -Wall -pedantic
+CC=gcc
 
-INCLUDE= -Iinclude/
-SRC_FILES := $(wildcard src/*.c)
-TESTS= $(wildcard tests/*.c)
+EXTERNAL_LIBS_DIR=external
+EXTERNAL=$(wildcard external/*.a)
+LIBS=$(addprefix -l, raylib m X11)
 
-BIN=arm_parser
+INC=$(addprefix -I, include/)
+SRC_DIR=src
+BUILD_DIR=build
 
-test: $(TESTS) $(SRC_FILES)
-	gcc -o tests/test $^ $(CFLAGS) $(INCLUDE) -g
+SRC=$(wildcard $(SRC_DIR)/*.c)
+OBJ=$(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
+DEP=$(OBJ:%.o=%.d)
 
-preprocessed_isa: $(SRC_FILES)
-	gcc -E ./src/isa.c > ./src/isapreprocessed.c $(CFLAGS) $(INCLUDE)
 
-all: $(SRC_FILES)
-	gcc -o $(BIN) main.c $^ $(CFLAGS) $(INCLUDE) $(LIBS) 
+BIN=$(BUILD_DIR)/arm_parser
+
+.PHONY: test clean all
+
+all: $(BIN)
+
+
+TESTS=$(wildcard tests/*.c)
+test: $(TESTS) $(OBJ) $(EXTERNAL)
+	$(CC) -o tests/$@ $^ $(CFLAGS) $(INC) $(LIBS)
 
 
 clean:
-	rm -f $(BIN)
-	rm -f tests/test
+	rm -rf $(BUILD_DIR)
+
+$(BIN): $(OBJ) $(EXTERNAL)
+	$(CC) -o $@ $^ $(LIBS)
+
+-include $(DEP)
+
+# 5. Update the pattern rule to link build/*.o to src/*.c
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -c -o $@ $< $(INC)
+

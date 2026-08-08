@@ -224,11 +224,6 @@ DEFINE_BRANCH_LINK_INSTRUCTION(B,
     cpu->r[ARM_PC] += offset;
 ) 
 
-
-#define DEFINE_BRANCH_EXCHANGE_INSTRUCTION(NAME, BODY) \
-void _instruction_ ## NAME ## (Cpu *cpu, uint32_t ins) { \
-}
-
 /////////////////// BRANCH INSTRUCTIONS DEFINITION ///////////////////  }
 
 
