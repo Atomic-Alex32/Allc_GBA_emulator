@@ -44,6 +44,7 @@ const int DefaultWindowHeight = 600;
 
 const int GBAResolutionX = 240;
 const int GBAResolutionY = 160;
+const int GBAPixelCount = GBAResolutionX * GBAResolutionY;
 const float GBAAspectRatio = ((float)GBAResolutionX / (float)GBAResolutionY);
 
 const float vertices[] = {
@@ -97,13 +98,14 @@ struct Renderer {
     uint32_t displayTexture; 
     float displayTextureVertices[16];
 
-    uint16_t pixelData[38400];
+    uint16_t *pixelData;
 
     void (*updateDisplay)(struct Renderer *renderer);
     void (*renderScreen)(struct Renderer *renderer);
 };
 
 int init_renderer(struct Renderer *renderer);
+void destroy_renderer(struct Renderer *renderer);
 bool RendererWindowShouldClose(struct Renderer *renderer);
 void calculateDisplayTexture(struct Renderer *renderer, int screenWidth, int screenHeight);
 

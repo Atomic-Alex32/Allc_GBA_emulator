@@ -139,26 +139,3 @@ int cpu_step(Cpu *cpu) {
 
 
 
-
-
-// uint32_t fetch32_next_instruction(Cpu *cpu) {
-//     uint32_t pc = readRegister(cpu, ARM_PC);
-//     return (uint32_t)memory[pc] | 
-//            ((uint32_t)memory[pc + 1] << 8) |
-//            ((uint32_t)memory[pc + 2] << 16) |
-//            ((uint32_t)memory[pc + 3] << 24);
-// }
-//
-//
-// uint16_t fetch16_next_instruction(Cpu *cpu) {
-//     uint32_t pc = readRegister(cpu, ARM_PC);
-//
-//     return (uint16_t)memory[pc] | 
-//            ((uint16_t)memory[pc + 1] << 8);
-// }
-
-
-
-
-
-

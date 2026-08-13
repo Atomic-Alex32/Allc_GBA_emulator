@@ -17,8 +17,8 @@ typedef signed int sint32_t;
 
 /////////////////// TABLE IMPLEMENTATION /////////////////// {
 
-typedef void (*_instructionFunc)(Cpu *cpu, uint32_t ins);
-extern _instructionFunc instructionTable[4096];
+typedef int (*instructionFunc)(Cpu *cpu, uint32_t ins);
+extern instructionFunc instructionTable[4096];
 
 
 void init_instruction_table();
@@ -28,7 +28,7 @@ static inline uint16_t get_instruction_table_key(const uint32_t instruction) {
     return ((instruction >> 16) & 0xFF0) | ((instruction >> 4) & 0x00F);
 }
 
-void register_instruction(uint16_t mask, uint16_t value, _instructionFunc fn);
+void register_instruction(uint16_t mask, uint16_t value, instructionFunc fn);
 
 #define PUSH_DATA_PROCESSING_INSTRUCTIONS_TO_TABLE(INSNAME, OPCODE) \
 register_instruction( \
@@ -143,12 +143,13 @@ bool check_conditional(Cpu *cpu, uint8_t cond);
 
 
 #define DEFINE_ARM_INSTRUCTION(NAME, BODY) \
-void _instruction_ ## NAME (Cpu *cpu, uint32_t ins) { \
-    uint16_t current_cycles; \
+int _instruction_ ## NAME (Cpu *cpu, uint32_t ins) { \
+    uint16_t cycleCount; \
     uint8_t cond = ((ins >> 28) & 0xF); \
     if (!check_conditional(cpu, cond)) \
         return; \
     BODY \
+    return cycleCount; \
 }
 
 

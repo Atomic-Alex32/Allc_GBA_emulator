@@ -36,7 +36,9 @@ typedef struct {
 } GbaRomHeader;
 
 
-
+/* 
+ * @param {int} rom_fd - the file descriptor for the 
+ */
 int read_and_check(int rom_fd, void *romMember, size_t readSize);
 
 

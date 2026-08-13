@@ -1,0 +1,51 @@
+#pragma once
+
+#include <common.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <gba.h>
+
+/*
+ * routes memory access requests to the appropriate places in the GBA struct
+ */
+typedef struct Bus {
+    GBA *gba;
+
+    uint8_t memoryWaitStatesNonseq16[16];
+    uint8_t memoryWaitStatesNonseq32[16];
+    uint8_t memoryWaitStatesSeq16[16];
+    uint8_t memoryWaitStatesSeq32[16];
+} Bus;
+
+extern Bus bus;
+
+// the waitstates upon initialization
+static const char GBA_BASE_WAITSTATES[16] = { 0, 0, 2, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4 };
+static const char GBA_BASE_WAITSTATES_32[16] = { 0, 0, 5, 0, 0, 1, 1, 0, 7, 7, 9, 9, 13, 13, 9 };
+static const char GBA_BASE_WAITSTATES_SEQ[16] = { 0, 0, 2, 0, 0, 0, 0, 0, 2, 2, 4, 4, 8, 8, 4 };
+static const char GBA_BASE_WAITSTATES_SEQ_32[16] = { 0, 0, 5, 0, 0, 1, 1, 0, 5, 5, 9, 9, 17, 17, 9 };
+
+
+#define READ32LE(PTR, ADDR) \
+value = ((uint32_t)PTR[addr]) | \
+        ((uint32_t)PTR[addr+1] << 8 )  | \
+        ((uint32_t)PTR[addr+2] << 16)  | \
+        ((uint32_t)PTR[addr+3] << 24) ;
+
+#define READ16LE(PTR, ADDR) \
+    value = ((uint32_t)PTR[addr]) | \
+            ((uint32_t)PTR[addr]) << 8; \
+
+#define READ8(PTR, ADDR) \
+    value = ((uint32_t)PTR[addr]);
+
+
+uint32_t Read32(uint32_t addr, uint32_t *cyclesCount);
+uint16_t Read16(uint32_t addr, uint32_t *cyclesCount);
+uint8_t  Read8(uint32_t addr, uint32_t *cyclesCount);
+
+void Store32(const uint32_t value, uint32_t addr);
+void Store16(const uint16_t value, uint32_t addr);
+void Store8(const uint8_t value, uint32_t addr);
+
+void init_bus();

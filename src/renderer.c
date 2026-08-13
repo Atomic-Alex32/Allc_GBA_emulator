@@ -6,6 +6,7 @@
 
 #include <stdio.h>
 #include <stdbool.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include <renderer.h>
@@ -171,8 +172,12 @@ void _renderScreen(struct Renderer *renderer) {
 
 int init_renderer(struct Renderer *renderer) {
     memset(renderer, 0, sizeof(struct Renderer));
-    memset(renderer->pixelData, 4, sizeof(renderer->pixelData));
 
+    renderer->pixelData = calloc(0, GBAPixelCount);
+    if (renderer->pixelData == NULL) {
+        perror("failed to allocated renderer pixelData\n");
+        return -1;
+    }
 
     renderer->updateDisplay = _updateDisplay;
     renderer->renderScreen = _renderScreen;
@@ -255,6 +260,11 @@ int init_renderer(struct Renderer *renderer) {
     renderer->displayTexture = texture;
 
     return 0;
+}
+
+
+void destroy_renderer(struct Renderer *renderer) {
+    free(renderer->pixelData);
 }
 
 

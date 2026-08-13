@@ -92,6 +92,8 @@ typedef struct Cpu {
     union PSR spsr[5];
 
     Memory memory;
+
+    uint32_t prefetchIns[2];
 } Cpu;
 
 
