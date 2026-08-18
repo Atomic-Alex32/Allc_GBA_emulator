@@ -5,8 +5,6 @@
 #include <stdbool.h>
 #include <sys/types.h>
 
-#include <arm_memory.h>
-
 
 typedef enum {
  USR_MODE = 0b10000,
@@ -78,27 +76,26 @@ enum {
  *
  * */
 typedef struct Cpu {
+    uint32_t cycles;
 // general purpose registers
     uint32_t r[16];
     union PSR cpsr;
+
+    uint32_t bankedRegisters[5][7]; // banked registers for each exception mode
+    union PSR spsr[5];
+
+    uint32_t prefetchIns[2];
 
     PriviledgeMode priviledgeMode;
     ExecutionMode executionMode;
 
     bool shifter_carry;
-
-// banked registers for each exception mode
-    uint32_t bankedRegisters[5][7];
-    union PSR spsr[5];
-
-    Memory memory;
-
-    uint32_t prefetchIns[2];
+    bool prefetch;
 } Cpu;
 
 
 void init_Cpu(Cpu *cpu);
-int cpu_step(Cpu *cpu);
+void cpu_tick(Cpu *cpu);
 void increment_pc(Cpu *cpu);
 uint32_t readRegister(Cpu *cpu, uint8_t rd);
 int writeRegister(Cpu *cpu, uint8_t rd, uint32_t value);

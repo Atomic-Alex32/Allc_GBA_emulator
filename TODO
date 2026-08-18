@@ -1,10 +1,12 @@
 
-- Implement basic main function, that reads the rom file, some cartridge loading functions, and make a way to access a tabble of instructions instead of having that ugly else-if junk (if you ask, "How should I implement the table?", remember that the purpose of creating a table is specifically to get rid of all of the else-if statements.).
-- Implement a better memory abstraction. Maybe get some ideas from that youtube channel that was implementing the Game Boy emulator.
-    * Figure out how to implement memory mapped i/o. Should all memory be stored inside a single array, or should there be different arrays for each device?
+- Implement basic main function, that reads the rom file, some cartridge loading functions
 - fix the arm7.c file from all of the stuff changed with the ARMInstruction struct
 - Test the cpu emulator using perhaps imgui stuff
 
+- cartridge and bios loading functions to copy bios and rom file into program 
+  memory
+- make instruction table initialization static
+- implement bitmap mode 3
 
 
 

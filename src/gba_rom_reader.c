@@ -2,45 +2,32 @@
 #include <stdio.h>
 #include <fcntl.h>
 
-#include "gba_rom_reader.h"
+#include <gba_rom_reader.h>
+#include <gba.h>
 
 
-int read_and_check(int rom_fd, void *romMember, size_t readSize) {
-  int bytesRead = read(rom_fd, romMember, readSize);
-  if (bytesRead < 0 || bytesRead != readSize) {
-    perror("read_and_check failed\n");
-    return -1;
-  }
-  return 0;
-}
+#define COPY_HEADER_MEMBER(MEMBER, ITER) \
+memcpy(&MEMBER, ITER, sizeof(MEMBER)); \
+ITER += sizeof(MEMBER);
 
+void read_Rom_Header(GBA *gba, GbaRomHeader *romData) {
+    uint8_t *iterator = gba->gamePakRom0.mem;
 
-
-int read_Rom_Header(GbaRomHeader *romData, const char* filePath) {
-
-  int rom_fd;
-  if ((rom_fd = open(filePath, O_RDONLY)) == -1) {
-    return -1;
-  }
-
-  READ_AND_CHECK(rom_fd, romData->rom_entry_point);
-  READ_AND_CHECK(rom_fd, romData->nintendo_logo);
-  READ_AND_CHECK(rom_fd, romData->game_title);
-  READ_AND_CHECK(rom_fd, romData->game_code);
-  READ_AND_CHECK(rom_fd, romData->maker_code);
-  READ_AND_CHECK(rom_fd, romData->fixed_value);
-  READ_AND_CHECK(rom_fd, romData->main_unit_code);
-  READ_AND_CHECK(rom_fd, romData->device_type);
-  READ_AND_CHECK(rom_fd, romData->reserved);
-  READ_AND_CHECK(rom_fd, romData->software_version);
-  READ_AND_CHECK(rom_fd, romData->complement_check);
-  READ_AND_CHECK(rom_fd, romData->reserved2);
-  READ_AND_CHECK(rom_fd, romData->ram_entry_point);
-  READ_AND_CHECK(rom_fd, romData->boot_mode);
-  READ_AND_CHECK(rom_fd, romData->slave_id);
-  READ_AND_CHECK(rom_fd, romData->unused);
-  READ_AND_CHECK(rom_fd, romData->joybus_entry_pt);
-                                  
-  return 0;                       
-                                  
+    COPY_HEADER_MEMBER(romData->rom_entry_point, iterator)
+    COPY_HEADER_MEMBER(romData->nintendo_logo, iterator)
+    COPY_HEADER_MEMBER(romData->game_title, iterator)
+    COPY_HEADER_MEMBER(romData->game_code, iterator)
+    COPY_HEADER_MEMBER(romData->maker_code, iterator)
+    COPY_HEADER_MEMBER(romData->fixed_value, iterator)
+    COPY_HEADER_MEMBER(romData->main_unit_code, iterator)
+    COPY_HEADER_MEMBER(romData->device_type, iterator)
+    COPY_HEADER_MEMBER(romData->reserved, iterator)
+    COPY_HEADER_MEMBER(romData->software_version, iterator)
+    COPY_HEADER_MEMBER(romData->complement_check, iterator)
+    COPY_HEADER_MEMBER(romData->reserved2, iterator)
+    COPY_HEADER_MEMBER(romData->ram_entry_point, iterator)
+    COPY_HEADER_MEMBER(romData->boot_mode, iterator)
+    COPY_HEADER_MEMBER(romData->slave_id, iterator)
+    COPY_HEADER_MEMBER(romData->unused, iterator)
+    COPY_HEADER_MEMBER(romData->joybus_entry_pt, iterator)
 }                                 

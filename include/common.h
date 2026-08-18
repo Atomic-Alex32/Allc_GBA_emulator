@@ -2,35 +2,36 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 
 // Various size constants.
-const size_t k256B = 256;
-const size_t k512B = 2 * k256B;
-const size_t k1KiB = 2 * k512B;
-const size_t k2KiB = 2 * k1KiB;
-const size_t k4KiB = 2 * k2KiB;
-const size_t k8KiB = 2 * k4KiB;
-const size_t k16KiB = 2 * k8KiB;
-const size_t k32KiB = 2 * k16KiB;
-const size_t k64KiB = 2 * k32KiB;
-const size_t k128KiB = 2 * k64KiB;
-const size_t k256KiB = 2 * k128KiB;
-const size_t k512KiB = 2 * k256KiB;
-const size_t k1MiB = 2 * k512KiB;
-const size_t k2MiB = 2 * k1MiB;
-const size_t k4MiB = 2 * k2MiB;
-const size_t k8MiB = 2 * k4MiB;
-const size_t k16MiB = 2 * k8MiB;
-const size_t k32MiB = 2 * k16MiB;
+extern const size_t k256B;
+extern const size_t k512B;
+extern const size_t k1KiB;
+extern const size_t k2KiB;
+extern const size_t k4KiB;
+extern const size_t k8KiB;
+extern const size_t k16KiB;
+extern const size_t k32KiB;
+extern const size_t k64KiB;
+extern const size_t k128KiB;
+extern const size_t k256KiB;
+extern const size_t k512KiB;
+extern const size_t k1MiB;
+extern const size_t k2MiB;
+extern const size_t k4MiB;
+extern const size_t k8MiB;
+extern const size_t k16MiB;
+extern const size_t k32MiB;
 
 
-uint32_t _lsl_shift(uint32_t value, uint8_t shift_imm);
+uint32_t LSLShift(uint32_t value, uint8_t shift, uint32_t *cycleCount);
 
-uint32_t _lsr_shift(uint32_t value, uint8_t shift);
+uint32_t LSRShift(uint32_t value, uint8_t shift, uint32_t *cycleCount);
 
-uint32_t _asr_shift(int32_t value, uint8_t shift);
+uint32_t ASRShift(int32_t value, uint8_t shift, uint32_t *cycleCount);
 
-uint32_t _ror_shift(uint32_t value, uint8_t shift);
+uint32_t RORShift(uint32_t value, uint8_t shift, uint32_t *cycleCount);
 
 
 typedef struct {
@@ -61,8 +62,8 @@ enum {
 enum {
     BIOS_ROM = 0,
     UNUSED = 1,
-    WRAM_256 = 2,
-    WRAM_32  = 3,
+    WRAM = 2,
+    IWRAM  = 3,
     IO = 4,
     PALETTE_RAM = 5,
     VRAM  = 6,
@@ -75,19 +76,17 @@ enum {
 };
 
 // memory region sizes
-enum {
-    BIOS_ROM_SIZE = k16KiB,
-    WRAM_32_SIZE = k32KiB,
-    IO_SIZE = 0x3FE,
-    OAM_SIZE = k1KiB,
-    WRAM_256_SIZE = k2KiB,
-    PALETTE_RAM_SIZE = k1KiB,
-    VRAM_SIZE = 0x17FFF,
-    GAME_PAK_ROM0_SIZE = k32MiB,
-    GAME_PAK_ROM1_SIZE = k32MiB,
-    GAME_PAK_ROM2_SIZE = k32MiB,
-    GAME_PAK_SRAM_SIZE = k64KiB,
-};
+#define BIOS_ROM_SIZE k16KiB
+#define IWRAM_SIZE k32KiB
+#define IO_SIZE 0x3FE
+#define OAM_SIZE k1KiB
+#define WRAM_SIZE k2KiB
+#define PALETTE_RAM_SIZE k1KiB
+#define VRAM_SIZE 0x17FFF
+#define GAME_PAK_ROM0_SIZE k32MiB
+#define GAME_PAK_ROM1_SIZE k32MiB
+#define GAME_PAK_ROM2_SIZE k32MiB
+#define GAME_PAK_SRAM_SIZE k64KiB
 
 
 // LCD i/o register addr
@@ -110,3 +109,21 @@ enum {
     BG3VOFS = 0x0400001E,
 };
 
+
+// void print_binary(uint32_t num) {
+//     // Determine the number of bits in an unsigned int (typically 32)
+//     int bits = sizeof(num) * 8; 
+//
+//     // Start from the Most Significant Bit (MSB) and move to the Least (LSB)
+//     for (int i = bits - 1; i >= 0; i--) {
+//         // Shift the bit to the 1st position and mask it
+//         int bit = (num >> i) & 1;
+//         printf("%d", bit);
+//
+//         // Optional: Add spaces every 4 bits for easier reading
+//         if (i % 4 == 0) {
+//             printf(" ");
+//         }
+//     }
+//     printf("\n");
+// }

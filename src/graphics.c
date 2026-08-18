@@ -17,7 +17,7 @@ void renderToScreen(LCDController *lcdcontroller) {
             break;
         case 3:     // bitmap modes below
             lcdcontroller->vram.mem[0] = 0;
-            lcdcontroller->renderer
+            // lcdcontroller->renderer
             break;
         case 4:    
             break;

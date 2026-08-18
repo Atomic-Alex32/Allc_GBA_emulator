@@ -1,3 +1,4 @@
+#include "bus.h"
 #include <stdint.h>
 #include <stdio.h>
 
@@ -198,10 +199,11 @@ do {
 
 /////////////////// SINGLE LOAD AND STORE INSTRUCTIONS DEFINITION /////////////////// {
 // the load and store instructions define variables address, index, rn, but not rd
+
 DEFINE_SINGLE_LOAD_AND_STORE_INSTRUCTION(LDR, 
     uint8_t rd = LDSTR_RD_REG(ins);
-    uint32_t data = cpu->memory.read32(&cpu->memory, address);
-    data = _ror_shift(data, ((address & 0x3) * 8));
+    uint32_t data = Read32(address, &cycleCount);
+    data = RORShift(data, ((address & 0x3) * 8), &cycleCount);
 
     if (rd == ARM_PC) 
         writeRegister(cpu, ARM_PC, (data & 0xFFFFFFFC) );
@@ -230,12 +232,12 @@ DEFINE_BRANCH_LINK_INSTRUCTION(B,
 
 /////////////////// TABLE IMPLEMENTATION /////////////////// {
 
-_instructionFunc instructionTable[4096];
+instructionFunc instructionTable[4096];
 
 
 void register_instruction(uint16_t mask,
                           uint16_t value,
-                          _instructionFunc fn)
+                          instructionFunc fn)
 {
     for (uint16_t key = 0; key < 4096; key++) {
         if ((key & mask) == value) {
@@ -269,6 +271,7 @@ void init_instruction_table() {
 }
 
 /////////////////// TABLE IMPLEMENTATION /////////////////// }
+
 
 
 

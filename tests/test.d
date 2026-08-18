@@ -1,1 +1,1 @@
-tests/test: tests/rendererTest.c include/renderer.h
+tests/test: tests/maintest.c include/main.h

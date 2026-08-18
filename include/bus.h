@@ -2,7 +2,6 @@
 
 #include <common.h>
 #include <stdint.h>
-#include <stdio.h>
 #include <gba.h>
 
 /*
@@ -39,13 +38,28 @@ value = ((uint32_t)PTR[addr]) | \
 #define READ8(PTR, ADDR) \
     value = ((uint32_t)PTR[addr]);
 
+#define STR32LE(PTR, ADDR, VALUE) \
+    PTR[ADDR] = (uint8_t)(VALUE); \
+    PTR[ADDR+1] = (uint8_t)(VALUE >> 8); \
+    PTR[ADDR+2] = (uint8_t)(VALUE >> 16); \
+    PTR[ADDR+3] = (uint8_t)(VALUE >> 24);
+
+#define STR16LE(PTR, ADDR, VALUE) \
+    PTR[ADDR] = (uint8_t)(VALUE); \
+    PTR[ADDR+1] = (uint8_t)(VALUE >> 8);
+
+#define STR8(PTR, ADDR, VALUE) \
+    PTR[ADDR] = (uint8_t)(VALUE);
+
+uint32_t FetchInstructionARM(Cpu *cpu, uint32_t addr, uint32_t *cyclesCount);
+uint16_t FetchInstructionTHUMB(Cpu *cpu, uint32_t addr, uint32_t *cyclesCount);
 
 uint32_t Read32(uint32_t addr, uint32_t *cyclesCount);
 uint16_t Read16(uint32_t addr, uint32_t *cyclesCount);
 uint8_t  Read8(uint32_t addr, uint32_t *cyclesCount);
 
-void Store32(const uint32_t value, uint32_t addr);
-void Store16(const uint16_t value, uint32_t addr);
-void Store8(const uint8_t value, uint32_t addr);
+void Store32(const uint32_t value, uint32_t addr, uint32_t *cyclesCount);
+void Store16(const uint16_t value, uint32_t addr, uint32_t *cyclesCount);
+void Store8(const uint8_t value, uint32_t addr, uint32_t *cyclesCount);
 
-void init_bus();
+void init_bus(GBA *gba);

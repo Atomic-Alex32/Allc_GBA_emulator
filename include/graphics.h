@@ -6,9 +6,6 @@
 #include <renderer.h>
 
 
-#define VRAM_SIZE (96 * k1KiB)
-
-
 typedef union {
     struct {
         uint16_t DISPCNT;

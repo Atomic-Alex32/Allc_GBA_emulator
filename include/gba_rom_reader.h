@@ -6,12 +6,6 @@
 #include <sys/types.h>
 
 
-#define PRINT_ROM_HEADER_DATA_S(Rom_HeaderDataStruct, member) \
-printf("## " #member ": %s\n", Rom_HeaderDataStruct.member); \
-
-
-#define PRINT_ROM_HEADER_DATA_I(Rom_HeaderDataStruct, member) \
-printf("## " #member ": %i\n", Rom_HeaderDataStruct.member); \
 
 
 typedef struct {
@@ -34,19 +28,5 @@ typedef struct {
     uint8_t  unused[26];
     uint32_t joybus_entry_pt;
 } GbaRomHeader;
-
-
-/* 
- * @param {int} rom_fd - the file descriptor for the 
- */
-int read_and_check(int rom_fd, void *romMember, size_t readSize);
-
-
-#define READ_AND_CHECK(fd, romMember) \
-read_and_check(fd, &romMember, sizeof(romMember)) \
-
-
-int read_Rom_Header(GbaRomHeader *romData, const char* filePath);
-
 
 #endif

@@ -1,7 +1,6 @@
+#pragma once
 /* This renderer class will be the only interface into the openGL api,
  * and handle everything relating to the graphics api */
-
-#pragma once
 
 #include <GLFW/glfw3.h>
 
@@ -39,25 +38,16 @@
 #define STRINGIZE(x) #x
 #define TO_STRING(STR) STRINGIZE(STR)
 
-const int DefaultWindowWidth = 800;
-const int DefaultWindowHeight = 600;
+extern const int DefaultWindowWidth;
+extern const int DefaultWindowHeight;
 
-const int GBAResolutionX = 240;
-const int GBAResolutionY = 160;
-const int GBAPixelCount = GBAResolutionX * GBAResolutionY;
-const float GBAAspectRatio = ((float)GBAResolutionX / (float)GBAResolutionY);
+extern const int GBAResolutionX;
+extern const int GBAResolutionY;
+extern const int GBAPixelCount;
+extern const float GBAAspectRatio;
 
-const float vertices[] = {
-    // positions // texture coords
-     1.0f,  1.0f, 1.0f, 1.0f, // top right
-     1.0f, -1.0f, 1.0f, 0.0f, // bottom right
-    -1.0f, -1.0f, 0.0f, 0.0f, // bottom left
-    -1.0f,  1.0f, 0.0f, 1.0f  // top left 
-};
-const uint8_t indices[] = {  
-    0, 1, 3, // first triangle
-    1, 2, 3  // second triangle
-};
+extern const float vertices[16];
+extern const uint8_t indices[6];
 
 
 struct Shader {

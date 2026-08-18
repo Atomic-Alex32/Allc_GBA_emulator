@@ -11,6 +11,30 @@
 
 #include <renderer.h>
 
+
+const int DefaultWindowWidth = 800;
+const int DefaultWindowHeight = 600;
+
+const int GBAResolutionX = 240;
+const int GBAResolutionY = 160;
+const int GBAPixelCount = GBAResolutionX * GBAResolutionY;
+const float GBAAspectRatio = ((float)GBAResolutionX / (float)GBAResolutionY);
+
+const float vertices[] = {
+    // positions // texture coords
+     1.0f,  1.0f, 1.0f, 1.0f, // top right
+     1.0f, -1.0f, 1.0f, 0.0f, // bottom right
+    -1.0f, -1.0f, 0.0f, 0.0f, // bottom left
+    -1.0f,  1.0f, 0.0f, 1.0f  // top left 
+};
+const uint8_t indices[] = {  
+    0, 1, 3, // first triangle
+    1, 2, 3  // second triangle
+};
+
+
+
+
 void _use(const struct Shader* shader) { 
     glUseProgram(shader->ID); 
 }
@@ -175,7 +199,7 @@ int init_renderer(struct Renderer *renderer) {
 
     renderer->pixelData = calloc(0, GBAPixelCount);
     if (renderer->pixelData == NULL) {
-        perror("failed to allocated renderer pixelData\n");
+        perror("init_renderer");
         return -1;
     }
 
@@ -184,7 +208,7 @@ int init_renderer(struct Renderer *renderer) {
 
     // 1. Initialize GLFW
     if (!glfwInit()) {
-        perror("Failed to initialize GLFW");
+        fprintf(stderr, "init_renderer: failed to initialize GLFW\n");
         return -1;
     }
 
@@ -200,7 +224,7 @@ int init_renderer(struct Renderer *renderer) {
     // 2. Create the Window
     renderer->window = glfwCreateWindow(DefaultWindowWidth, DefaultWindowHeight, "OpenGL Boilerplate", NULL, NULL);
     if (!renderer->window) {
-        perror("Failed to create GLFW window");
+        fprintf(stderr, "init_renderer: failed to create glfw window\n");
         glfwTerminate();
         return -1;
     }
@@ -211,7 +235,7 @@ int init_renderer(struct Renderer *renderer) {
 
     // 3. Load OpenGL Function Pointers via GLAD
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-        perror("Failed to initialize GLAD");
+        fprintf(stderr, "init_renderer: failed to initailize GLAD\n");
         return -1;
     }
 

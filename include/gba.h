@@ -2,17 +2,21 @@
 
 #include <graphics.h>
 #include <common.h>
+#include <arm7.h>
 
 
 
 typedef struct {
-    MemoryRegion bios;
-        
     LCDController lcdcontroller; 
+    Cpu cpu;
 
+    MemoryRegion bios;
     MemoryRegion iwram;
-    MemoryRegion wram_on_board;
-    MemoryRegion wram_on_chip;
+    MemoryRegion wram;
+    MemoryRegion gamePakRom0;
+    MemoryRegion gamePakRom1;
+    MemoryRegion gamePakRom2;
 } GBA;
 
-int init_gba(GBA *gba);
+int init_GBA(GBA *gba);
+int load_BiosRom(GBA *gba, const char* filepath);
