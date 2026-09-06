@@ -4,26 +4,26 @@
 #include <stdint.h>
 #include <stdio.h>
 
-// Various size constants.
-extern const size_t k256B;
-extern const size_t k512B;
-extern const size_t k1KiB;
-extern const size_t k2KiB;
-extern const size_t k4KiB;
-extern const size_t k8KiB;
-extern const size_t k16KiB;
-extern const size_t k32KiB;
-extern const size_t k64KiB;
-extern const size_t k128KiB;
-extern const size_t k256KiB;
-extern const size_t k512KiB;
-extern const size_t k1MiB;
-extern const size_t k2MiB;
-extern const size_t k4MiB;
-extern const size_t k8MiB;
-extern const size_t k16MiB;
-extern const size_t k32MiB;
-
+enum {
+    k256B = 256,
+    k512B = 512,
+    k1KiB = 1024,
+    k2KiB = 2048,
+    k4KiB = 4096,
+    k8KiB = 8192,
+    k16KiB = 16384,
+    k32KiB = 32768,
+    k64KiB = 65536,
+    k128KiB = 131072,
+    k256KiB = 262144,
+    k512KiB = 524288,
+    k1MiB = 1048576,
+    k2MiB = 2097152,
+    k4MiB = 4194304,
+    k8MiB = 8388608,
+    k16MiB = 16777216,
+    k32MiB = 33554432,
+};
 
 uint32_t LSLShift(uint32_t value, uint8_t shift, uint32_t *cycleCount);
 

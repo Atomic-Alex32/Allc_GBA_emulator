@@ -5,11 +5,11 @@ EXTERNAL_LIBS_DIR=external
 EXTERNAL=$(wildcard external/*.a)
 LIBS=$(addprefix -l, raylib m X11)
 
-INC=$(addprefix -I, include/)
+INC=$(addprefix -I, src/)
 SRC_DIR=src
 BUILD_DIR=build
 
-SRC=$(wildcard $(SRC_DIR)/*.c)
+SRC=$(shell find $(SRC_DIR) -name "*.c")
 OBJ=$(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
 DEP=$(OBJ:%.o=%.d)
 

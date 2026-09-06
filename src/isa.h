@@ -4,7 +4,7 @@
 
 #include <arm7.h>
 #include <isa.h>
-#include <common.h>
+#include <core/common.h>
 
 
 #define DP_S_BIT(INS) ((INS >> 20) & 0x1) // the s bit in a data processing instruction
@@ -551,8 +551,11 @@ DEFINE_SINGLE_LOAD_AND_STORE_INSTRUCTION_POSTIND_R(NAME, BODY)
 #define DEFINE_BRANCH_LINK_INSTRUCTION(NAME, BODY) \
 DEFINE_ARM_INSTRUCTION(NAME, \
     ARM_PREFETCH \
-    sint32_t signed_imm_24 = ins & 0xFFFFFF; \
+    int32_t imm_24 = ins & 0x00FFFFFF; \
+    bool link = (ins >> 24) & 0x1; \
+    imm_24 = (imm_24 << 8) >> 6; \
     BODY \
+    cpu->prefetchIns[1] = FetchInstructionARM(cpu, cpu->r[ARM_PC]+4, &cpu->cycles); \
 )
 
 

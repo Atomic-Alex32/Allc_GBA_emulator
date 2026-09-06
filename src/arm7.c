@@ -1,16 +1,18 @@
 
-#include "bus.h"
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
 
 #include <arm7.h>
 #include <isa.h>
+#include <bus.h>
+
 
 /* CPU Related functions */
 void init_Cpu(Cpu *cpu) {
     memset(cpu, 0, sizeof(Cpu));
 }
+
 
 uint32_t readRegister(Cpu *cpu, uint8_t rd) {
     if (rd > 15)
@@ -117,11 +119,14 @@ void cpu_tick(Cpu *cpu) {
             if (cpu->prefetch) {
                 cpu->prefetchIns[0] = FetchInstructionARM(cpu, cpu->r[ARM_PC]+4, &cpu->cycles);
                 cpu->prefetchIns[1] = FetchInstructionARM(cpu, cpu->r[ARM_PC]+8, &cpu->cycles);
+                cpu->prefetch = false;
             }
             uint32_t instruction = cpu->prefetchIns[0];
             instructionFunc instructionFunction = instructionTable[get_instruction_table_key(instruction)];
+            if (!instructionFunction) {
+                fprintf(stderr, "Undefined instruction | Opcode: %b\n", instruction);
+            }
             instructionFunction(cpu, instruction);
-            printf("executed instruction\n");
         }
     }
 }

@@ -1,9 +1,9 @@
 #pragma once
 
-#include <common.h>
+#include <core/common.h>
 
 #include <memory.h>
-#include <renderer.h>
+#include <graphics/renderer.h>
 
 
 typedef union {
@@ -54,11 +54,15 @@ typedef struct LCDController {
     MemoryRegion vram;
     Lcd_IO lcd_io;
     uint8_t state;
+
+    uint32_t cycles;
+    bool block;
 } LCDController;
 
 
 void init_LCDController(LCDController *lcdcontroller);
-
+void destroy_LCDController(LCDController *lcdcontroller);
+void lcdcontroller_tick(LCDController *lcdcontroller);
 
 void HDraw(LCDController *lcdcontroller);
 void HBlank(LCDController *lcdcontroller);

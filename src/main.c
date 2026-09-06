@@ -11,11 +11,14 @@
 struct Config Settings; // global settings to be read from the config file.
 
 
+
+
+
 int emu_main(int argc, char *argv[])
 {
     int opt;
-    char *configFilePath;
-    char *biosfilepath;
+    char *configFilePath = "";
+    char *biosfilepath = "";
 
     if (argc <= 1) {
         printf("Usage: %s [--bios <filename>] [--help]\n", argv[0]);
@@ -50,7 +53,12 @@ int emu_main(int argc, char *argv[])
     printf("configFilePath: %s\n", configFilePath);
     printf("biosfilepath: %s\n", biosfilepath);
 
-    emu_loop();
+    GBA gba;
+    init_GBA(&gba, biosfilepath);
+
+    emu_loop(&gba);
+
+    destroy_GBA(&gba);
 
     return 0;
 
@@ -90,12 +98,14 @@ int load_ROMCartridge(GBA *gba, const char *rom_path) {
     return -1;
 }
 
-void emu_loop() {
-    GBA gba;
-    init_GBA(&gba);
-
+void emu_loop(GBA *gba) {
     while (true) {
-        cpu_tick(&gba.cpu);
+        // check if display is enabled to tick the lcdcontroller
+        if (gba->lcdcontroller.lcd_io.DISPCNT != 0) {
+        lcdcontroller_tick(&gba->lcdcontroller);
+        }
+
+        cpu_tick(&gba->cpu);
     }
 }
 

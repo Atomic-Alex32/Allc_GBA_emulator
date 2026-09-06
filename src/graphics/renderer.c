@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <renderer.h>
+#include <graphics/renderer.h>
 
 
 const int DefaultWindowWidth = 800;
@@ -289,6 +289,8 @@ int init_renderer(struct Renderer *renderer) {
 
 void destroy_renderer(struct Renderer *renderer) {
     free(renderer->pixelData);
+    glfwDestroyWindow(renderer->window);
+    glfwTerminate();
 }
 
 

@@ -1,27 +1,9 @@
+#include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-#include <common.h>
-
-const size_t k256B = 256;
-const size_t k512B = 2 * k256B;
-const size_t k1KiB = 2 * k512B;
-const size_t k2KiB = 2 * k1KiB;
-const size_t k4KiB = 2 * k2KiB;
-const size_t k8KiB = 2 * k4KiB;
-const size_t k16KiB = 2 * k8KiB;
-const size_t k32KiB = 2 * k16KiB;
-const size_t k64KiB = 2 * k32KiB;
-const size_t k128KiB = 2 * k64KiB;
-const size_t k256KiB = 2 * k128KiB;
-const size_t k512KiB = 2 * k256KiB;
-const size_t k1MiB = 2 * k512KiB;
-const size_t k2MiB = 2 * k1MiB;
-const size_t k4MiB = 2 * k2MiB;
-const size_t k8MiB = 2 * k4MiB;
-const size_t k16MiB = 2 * k8MiB;
-const size_t k32MiB = 2 * k16MiB;
+#include <core/common.h>
 
 
 uint32_t RORShift(uint32_t value, uint8_t shift, uint32_t *cycleCount) {
@@ -60,9 +42,11 @@ uint32_t ASRShift(int32_t value, uint8_t shift, uint32_t *cycleCount) {
 }
 
 
+// returns 0 on success -1 on failure
 int init_memory_region(MemoryRegion *memRegion, uint32_t size, const char* name) {
-    memRegion->mem = calloc(0, size);
-    if (memRegion == NULL) {
+    assert(memRegion != NULL);
+    memRegion->mem = malloc(size);
+    if (memRegion->mem == NULL) {
         perror("init_memory_region");
         return -1;
     }

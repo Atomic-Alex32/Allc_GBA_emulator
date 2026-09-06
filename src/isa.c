@@ -1,10 +1,10 @@
-#include "bus.h"
 #include <stdint.h>
 #include <stdio.h>
 
+#include <bus.h>
 #include <arm7.h>
 #include <isa.h>
-#include <common.h>
+#include <core/common.h>
 
 
 bool check_conditional(Cpu *cpu, uint8_t cond) {
@@ -221,9 +221,11 @@ DEFINE_SINGLE_LOAD_AND_STORE_INSTRUCTION(LDR,
 /////////////////// BRANCH INSTRUCTIONS DEFINITION ///////////////////  {
 
 DEFINE_BRANCH_LINK_INSTRUCTION(B, 
-/* Extract, sign-extend, and multiply by 4 in a single operation */ \
-   int32_t offset = ((int32_t)(ins << 8)) >> 6; \
+    int32_t offset = ((int32_t)(ins << 8)) >> 6; \
+    if (link) 
+        cpu->r[ARM_LR] = cpu->r[ARM_PC] + 4;
     cpu->r[ARM_PC] += offset;
+    cpu->prefetchIns[0] = Read32(cpu->r[ARM_PC], &cycleCount);
 ) 
 
 /////////////////// BRANCH INSTRUCTIONS DEFINITION ///////////////////  }
@@ -265,8 +267,6 @@ void init_instruction_table() {
     // CMN
     // ORR
     PUSH_DATA_PROCESSING_INSTRUCTIONS_TO_TABLE(MOV, 1101);
-
-
     PUSH_SINGLE_STORE_AND_LOAD_INSTRUCTIONS_TO_TABLE_WB(LDR, 0, 0, 0, 1, 0101);
 }
 

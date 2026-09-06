@@ -1,7 +1,7 @@
 #pragma once
 
-#include <graphics.h>
-#include <common.h>
+#include <graphics/graphics.h>
+#include <core/common.h>
 #include <arm7.h>
 
 
@@ -18,5 +18,7 @@ typedef struct {
     MemoryRegion gamePakRom2;
 } GBA;
 
-int init_GBA(GBA *gba);
+int init_GBA(GBA *gba, const char* bios_path);
+void destroy_GBA(GBA* gba);
 int load_BiosRom(GBA *gba, const char* filepath);
+

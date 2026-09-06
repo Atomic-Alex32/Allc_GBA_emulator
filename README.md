@@ -1,9 +1,3 @@
-# Nintendo DS emulator
+# Nintendo DS emulator [WORK IN PROGRESS]
 
-(WIP) A nintendo Game Boy Advance emulator that reads .gba ROM game images to play GBA games
-
-Just what it says above. This is intended to be a nintendo emulator for the Nintendo GBA.
-Here are some links that may be of use:
--
--
--
+(WIP) A nintendo Game Boy Advance emulator! Just input a bios file and the gba game rom and start playing!

@@ -1,7 +1,8 @@
 #pragma once
 
-#include <common.h>
 #include <stdint.h>
+
+#include <core/common.h>
 #include <gba.h>
 
 /*
@@ -26,17 +27,17 @@ static const char GBA_BASE_WAITSTATES_SEQ_32[16] = { 0, 0, 5, 0, 0, 1, 1, 0, 5, 
 
 
 #define READ32LE(PTR, ADDR) \
-value = ((uint32_t)PTR[addr]) | \
-        ((uint32_t)PTR[addr+1] << 8 )  | \
-        ((uint32_t)PTR[addr+2] << 16)  | \
-        ((uint32_t)PTR[addr+3] << 24) ;
+value = ((uint32_t)PTR[ADDR]) | \
+        ((uint32_t)PTR[ADDR+1] << 8 )  | \
+        ((uint32_t)PTR[ADDR+2] << 16)  | \
+        ((uint32_t)PTR[ADDR+3] << 24) ;
 
 #define READ16LE(PTR, ADDR) \
-    value = ((uint32_t)PTR[addr]) | \
-            ((uint32_t)PTR[addr]) << 8; \
+    value = ((uint16_t)PTR[ADDR]) | \
+            ((uint16_t)PTR[ADDR+1]) << 8; \
 
 #define READ8(PTR, ADDR) \
-    value = ((uint32_t)PTR[addr]);
+    value = ((uint8_t)PTR[ADDR]);
 
 #define STR32LE(PTR, ADDR, VALUE) \
     PTR[ADDR] = (uint8_t)(VALUE); \
