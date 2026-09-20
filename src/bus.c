@@ -65,7 +65,7 @@ uint32_t FetchInstructionARM(Cpu *cpu, uint32_t addr, uint32_t *cyclesCount) {
         perror("read32 error: upper 4 bits of the address bus are unused\n");
     }
     int wait = 0;
-    uint32_t value;
+    uint32_t value = 0;
 
     uint8_t region = (addr >> 24) & 0x0F;
     if (region == 9 || region == 11 || region == 13)
@@ -91,7 +91,7 @@ uint32_t FetchInstructionARM(Cpu *cpu, uint32_t addr, uint32_t *cyclesCount) {
             if (shifted_addr >= VRAM_SIZE) 
                 perror("Unsuccessful bios rom read: out of bounds\n");
             READ16LE(bus.gba->lcdcontroller.vram.mem, shifted_addr);
-            wait += bus.memoryWaitStatesSeq32[region];
+            wait += bus.memoryWaitStatesSeq16[region];
             break;
             break;
         case OAM: 
@@ -113,6 +113,7 @@ uint32_t FetchInstructionARM(Cpu *cpu, uint32_t addr, uint32_t *cyclesCount) {
     *cyclesCount += wait;
     return value;
 }
+
 
 uint16_t FetchInstructionTHUMB(Cpu *cpu, uint32_t addr, uint32_t *cyclesCount) {
     if (addr >= 0x10000000) {

@@ -11,6 +11,9 @@
 /* CPU Related functions */
 void init_Cpu(Cpu *cpu) {
     memset(cpu, 0, sizeof(Cpu));
+    cpu->cycles = 1;
+    cpu->priviledgeMode = SYS_MODE;
+    cpu->executionMode = ARM_MODE;
 }
 
 

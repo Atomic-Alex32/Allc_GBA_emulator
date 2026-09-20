@@ -19,6 +19,7 @@ int emu_main(int argc, char *argv[])
     int opt;
     char *configFilePath = "";
     char *biosfilepath = "";
+    char *rom_path = "";
 
     if (argc <= 1) {
         printf("Usage: %s [--bios <filename>] [--help]\n", argv[0]);
@@ -27,6 +28,7 @@ int emu_main(int argc, char *argv[])
 
     struct option long_options[] = {
         {"bios",    required_argument, 0, 'f'},
+        {"rom",    required_argument, 0, 'r'},
         {"help",    no_argument,       0, 'h'},
         {0,         0,                 0,  0 } // Terminate array
     };
@@ -35,6 +37,9 @@ int emu_main(int argc, char *argv[])
         switch (opt) {
             case 'f':
                 biosfilepath = optarg;
+                break;
+            case 'r':
+                rom_path = optarg;
                 break;
             case 'h':
             case '?':
@@ -55,6 +60,12 @@ int emu_main(int argc, char *argv[])
 
     GBA gba;
     init_GBA(&gba, biosfilepath);
+
+    if (load_ROMCartridge(&gba, rom_path) != 0) // load rom cartridge into ram
+        return -1;
+/*
+ * here, set the values of the cpu to run in the rom cart and make sure the screen is turned on and the appropriate IO is set.
+ * */
 
     emu_loop(&gba);
 
@@ -102,7 +113,7 @@ void emu_loop(GBA *gba) {
     while (true) {
         // check if display is enabled to tick the lcdcontroller
         if (gba->lcdcontroller.lcd_io.DISPCNT != 0) {
-        lcdcontroller_tick(&gba->lcdcontroller);
+            lcdcontroller_tick(&gba->lcdcontroller);
         }
 
         cpu_tick(&gba->cpu);
